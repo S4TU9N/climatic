@@ -23,11 +23,6 @@ public class ClimateDataEvents {
     @SubscribeEvent
     public void attachCapabilities(AttachCapabilitiesEvent<Entity> event) {
         if (event.getObject() instanceof Player) {
-            System.out.println(
-                "[Climatic] Attaching to " +
-                    event.getObject().getClass().getSimpleName()
-            );
-
             ClimateDataProvider provider = new ClimateDataProvider();
 
             event.addCapability(
@@ -48,21 +43,11 @@ public class ClimateDataEvents {
 
     @SubscribeEvent
     public void onPlayerClone(PlayerEvent.Clone event) {
-        System.out.println(
-            "[Climatic] Player clone event. Was death: " + event.isWasDeath()
-        );
         if (event.isWasDeath()) return;
 
         event.getOriginal().reviveCaps();
 
         try {
-            System.out.println(
-                "[Climatic] New player capability present: " +
-                    event
-                        .getEntity()
-                        .getCapability(Climatic.CLIMATE_DATA)
-                        .isPresent()
-            );
             event
                 .getOriginal()
                 .getCapability(Climatic.CLIMATE_DATA)
@@ -99,11 +84,6 @@ public class ClimateDataEvents {
     ) {
         if (event.getEntity() instanceof ServerPlayer player) {
             player.reviveCaps();
-
-            System.out.println(
-                "[Climatic] Capability present after revival: " +
-                    player.getCapability(Climatic.CLIMATE_DATA).isPresent()
-            );
 
             Climatic.syncPlayer(player);
         }

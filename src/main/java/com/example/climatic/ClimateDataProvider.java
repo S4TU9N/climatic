@@ -35,7 +35,6 @@ public class ClimateDataProvider
     }
 
     public void invalidate() {
-        System.out.println("[Climatic] Capability invalidated");
         optional.invalidate();
     }
 }

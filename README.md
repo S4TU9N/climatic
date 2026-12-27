@@ -23,7 +23,7 @@ Climatic is designed to be used as part of a modpack built around it. It does no
 **Very Important Note**
 The Nether is deadly without heat resistant equipment. If you're making a modpack, make sure players have a way to obtain armor with heat resistance before entering the Nether.
 
-If you're playing without a tailored modpack, enchant your armor with Fire Protection. A combined level of at least II is recommended.
+If you're playing without a modpack (for some reason), enchant your armor with Fire Protection. A combined level of at least III to not take damage.
 
 ## Installation
 

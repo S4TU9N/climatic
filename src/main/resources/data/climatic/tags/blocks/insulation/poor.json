@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "#forge:glass",
+        "#minecraft:leaves",
+        "minecraft:stone",
+        "minecraft:andesite",
+        "minecraft:diorite",
+        "minecraft:granite",
+        "minecraft:deepslate"
+    ]
+}

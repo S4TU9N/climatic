@@ -26,7 +26,10 @@ public class ClimateDataEvents {
             ClimateDataProvider provider = new ClimateDataProvider();
 
             event.addCapability(
-                new ResourceLocation(Climatic.MOD_ID, "climate_data"),
+                ResourceLocation.fromNamespaceAndPath(
+                    Climatic.MOD_ID,
+                    "climate_data"
+                ),
                 provider
             );
 

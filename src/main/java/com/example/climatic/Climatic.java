@@ -9,6 +9,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -27,7 +28,7 @@ public class Climatic {
 
     public static final SimpleChannel NETWORK =
         NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MOD_ID, "main"),
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
             PROTOCOL_VERSION::equals,
             PROTOCOL_VERSION::equals
@@ -68,18 +69,19 @@ public class Climatic {
 
         ClimateDataEvents events = new ClimateDataEvents();
 
-        FMLJavaModLoadingContext.get()
-            .getModEventBus()
-            .addListener(events::registerCapabilities);
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        modEventBus.addListener(events::registerCapabilities);
 
         ModLoadingContext.get().registerConfig(
             ModConfig.Type.COMMON,
-            ClimaticConfig.SPEC
+            ClimaticConfig.SPEC // use your actual existing field name
         );
 
         MinecraftForge.EVENT_BUS.register(events);
         MinecraftForge.EVENT_BUS.register(new ClimateCommands());
         MinecraftForge.EVENT_BUS.register(new ClimateTooltipEvents());
+
         DistExecutor.unsafeRunWhenOn(
             Dist.CLIENT,
             () -> () ->

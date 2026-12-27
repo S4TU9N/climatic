@@ -62,7 +62,7 @@ public class ClimaticTags {
     private static TagKey<Block> create(String name) {
         return TagKey.create(
             Registries.BLOCK,
-            new ResourceLocation(Climatic.MOD_ID, name)
+            ResourceLocation.fromNamespaceAndPath(Climatic.MOD_ID, name)
         );
     }
 }
